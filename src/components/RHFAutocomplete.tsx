@@ -5,7 +5,7 @@ import { Controller, FieldValues, Path, useFormContext } from "react-hook-form";
 
 type Props<T extends FieldValues> = {
   name: Path<T>;
-  options: Option[];
+  options?: Option[];
   label: string;
 };
 
@@ -45,16 +45,19 @@ export default function RHFAutocomplete<T extends FieldValues>({
               label={label}
             />
           )}
-          renderOption={(props, option, { selected }) => (
-            <Box component="li" {...props} key={option.id}>
-              <Checkbox
-                icon={<CheckBoxOutlineBlank />}
-                checkedIcon={<CheckBox />}
-                checked={selected}
-              />
-              {option.label}
-            </Box>
-          )}
+          renderOption={(props, option, { selected }) => {
+            const { key, ...rest } = props;
+            return (
+              <Box key={key} component="li" {...rest}>
+                <Checkbox
+                  icon={<CheckBoxOutlineBlank />}
+                  checkedIcon={<CheckBox />}
+                  checked={selected}
+                />
+                {option.label}
+              </Box>
+            );
+          }}
         />
       )}
     />

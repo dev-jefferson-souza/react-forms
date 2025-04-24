@@ -2,11 +2,14 @@ import RHFAutocomplete from "@/components/RHFAutocomplete";
 import { Stack, TextField } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import { Schema } from "../@types/schema";
+import { useStates } from "../service/queries";
 export default function Users() {
   const {
     register,
     formState: { errors },
   } = useFormContext<Schema>();
+
+  const statesQuery = useStates();
 
   return (
     <Stack gap={2}>
@@ -25,13 +28,7 @@ export default function Users() {
       <RHFAutocomplete<Schema>
         name="state"
         label="States"
-        options={[
-          { id: "1", label: "California" },
-          { id: "2", label: "Texas" },
-          { id: "3", label: "Florida" },
-          { id: "4", label: "New York" },
-          { id: "5", label: "Orlando" },
-        ]}
+        options={statesQuery?.data}
       />
     </Stack>
   );
