@@ -11,6 +11,7 @@ export const schema = z.object({
     }),
   state: z.array(z.string()).min(1).max(2),
   languageSpoken: z.array(z.string()).min(1).max(2),
+  gender: z.string().min(1, { message: "Required" }),
 });
 
 export type Schema = z.infer<typeof schema>;
@@ -20,4 +21,5 @@ export const defaultValues: Schema = {
   email: "",
   state: [],
   languageSpoken: [],
+  gender: "",
 };

@@ -1,10 +1,11 @@
+import { RHFRadioGroup } from "@/components/RadioGroup";
 import RHFAutocomplete from "@/components/RHFAutocomplete";
 import { RHFToggleButtonGroup } from "@/components/RHFToggleButtonGroup";
 import { Stack, TextField } from "@mui/material";
 import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 import { Schema } from "../@types/schema";
-import { useLanguages, useStates } from "../service/queries";
+import { useGenders, useLanguages, useStates } from "../service/queries";
 export default function Users() {
   const {
     register,
@@ -14,6 +15,7 @@ export default function Users() {
 
   const statesQuery = useStates();
   const languagesQuery = useLanguages();
+  const genderQuery = useGenders();
 
   useEffect(() => {
     const sub = watch((value) => console.log(value));
@@ -42,6 +44,11 @@ export default function Users() {
       <RHFToggleButtonGroup<Schema>
         name="languageSpoken"
         options={languagesQuery.data}
+      />
+      <RHFRadioGroup<Schema>
+        name="gender"
+        options={genderQuery.data}
+        label="Gender"
       />
     </Stack>
   );
