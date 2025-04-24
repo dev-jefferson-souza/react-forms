@@ -12,6 +12,7 @@ export const schema = z.object({
   state: z.array(z.string()).min(1).max(2),
   languageSpoken: z.array(z.string()).min(1).max(2),
   gender: z.string().min(1, { message: "Required" }),
+  skills: z.array(z.string()).max(2, { message: "Max 2 skills" }),
 });
 
 export type Schema = z.infer<typeof schema>;
@@ -22,4 +23,5 @@ export const defaultValues: Schema = {
   state: [],
   languageSpoken: [],
   gender: "",
+  skills: [],
 };

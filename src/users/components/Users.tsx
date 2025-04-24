@@ -1,11 +1,17 @@
 import { RHFRadioGroup } from "@/components/RadioGroup";
 import RHFAutocomplete from "@/components/RHFAutocomplete";
+import { RHFCheckbox } from "@/components/RHFCheckbox";
 import { RHFToggleButtonGroup } from "@/components/RHFToggleButtonGroup";
 import { Stack, TextField } from "@mui/material";
 import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 import { Schema } from "../@types/schema";
-import { useGenders, useLanguages, useStates } from "../service/queries";
+import {
+  useGenders,
+  useLanguages,
+  useSkills,
+  useStates,
+} from "../service/queries";
 export default function Users() {
   const {
     register,
@@ -16,6 +22,7 @@ export default function Users() {
   const statesQuery = useStates();
   const languagesQuery = useLanguages();
   const genderQuery = useGenders();
+  const skillsQuery = useSkills();
 
   useEffect(() => {
     const sub = watch((value) => console.log(value));
@@ -49,6 +56,11 @@ export default function Users() {
         name="gender"
         options={genderQuery.data}
         label="Gender"
+      />
+      <RHFCheckbox<Schema>
+        name="skills"
+        options={skillsQuery.data}
+        label="Skills"
       />
     </Stack>
   );
