@@ -4,10 +4,10 @@ import { Option } from "@/users/@types/option";
 import {
   FormControl,
   FormControlLabel,
+  FormHelperText,
   FormLabel,
   Radio,
   RadioGroup,
-  Typography,
 } from "@mui/material";
 
 type Props<T extends FieldValues> = {
@@ -40,9 +40,7 @@ export function RHFRadioGroup<T extends FieldValues>({
               />
             ))}
           </RadioGroup>
-          <Typography ml={2} fontSize="0.75rem" color={"error.main"}>
-            {error?.message}
-          </Typography>
+          <FormHelperText>{error?.message}</FormHelperText>
         </FormControl>
       )}
     ></Controller>
