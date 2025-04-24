@@ -1,15 +1,24 @@
 import RHFAutocomplete from "@/components/RHFAutocomplete";
+import { RHFToggleButtonGroup } from "@/components/RHFToggleButtonGroup";
 import { Stack, TextField } from "@mui/material";
+import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 import { Schema } from "../@types/schema";
-import { useStates } from "../service/queries";
+import { useLanguages, useStates } from "../service/queries";
 export default function Users() {
   const {
     register,
     formState: { errors },
+    watch,
   } = useFormContext<Schema>();
 
   const statesQuery = useStates();
+  const languagesQuery = useLanguages();
+
+  useEffect(() => {
+    const sub = watch((value) => console.log(value));
+    return () => sub.unsubscribe();
+  }, [watch]);
 
   return (
     <Stack gap={2}>
@@ -29,6 +38,10 @@ export default function Users() {
         name="state"
         label="States"
         options={statesQuery?.data}
+      />
+      <RHFToggleButtonGroup<Schema>
+        name="languageSpoken"
+        options={languagesQuery.data}
       />
     </Stack>
   );
